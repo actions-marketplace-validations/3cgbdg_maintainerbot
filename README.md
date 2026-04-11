@@ -30,6 +30,7 @@ jobs:
         with:
           openai_api_key: ${{ secrets.OPENAI_API_KEY }}
           github_token: ${{ github.token }}
+          # auto_reply: true   # uncomment if you want short replies on bug/question/duplicate
 ```
 
 ### Test in this repository (before a release)
@@ -52,7 +53,7 @@ Create a release tag (for example `v1.0.0`) and point consumers at `uses: your-o
 | --- | --- | --- | --- |
 | `openai_api_key` | Yes | - | OpenAI API key used for classification |
 | `github_token` | Yes | - | GitHub token with issue write permissions |
-| `auto_reply` | No | `false` | Post reply comments when confidence is high enough |
+| `auto_reply` | No | `false` | Post reply comments when confidence is high enough (without this, you only get labels — `did_comment` stays `false`) |
 | `dry_run` | No | `false` | Run classification but skip label/comment writes |
 | `debug` | No | `false` | Enable verbose logs, including issue text |
 | `confidence_threshold` | No | `0.7` | Minimum confidence for non-duplicate categories |
@@ -71,6 +72,8 @@ Create a release tag (for example `v1.0.0`) and point consumers at `uses: your-o
 | `confidence` | Confidence score for final category |
 | `label_applied` | Label name applied (or that would be applied in dry-run) |
 | `duplicate_of` | Issue number for duplicates, otherwise empty |
+
+In the job summary table, **`duplicate_of` shows `-`** when the issue is not classified as a duplicate (that is normal for `bug`, `question`, and `spam`).
 
 ## How It Works
 

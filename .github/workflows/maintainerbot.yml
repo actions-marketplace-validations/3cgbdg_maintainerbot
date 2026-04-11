@@ -19,8 +19,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # auto_reply: false = labels only (safe default). Set true to post a short reply on bug/question/duplicate.
       - name: Triage issue
         uses: ./
         with:
           openai_api_key: ${{ secrets.OPENAI_API_KEY }}
           github_token: ${{ github.token }}
+          auto_reply: true
