@@ -1,6 +1,6 @@
 name: MaintainerBot
 description: Automatically classify and triage new GitHub issues with GPT-4.1-mini.
-author: MaintainerBot
+author: 3cgbdg
 
 inputs:
   openai_api_key:

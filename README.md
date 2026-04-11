@@ -2,6 +2,8 @@
 
 MaintainerBot is a Docker-based GitHub Action that classifies newly opened issues with `gpt-4.1-mini`, applies labels automatically, and can optionally post a reply comment.
 
+**Replace `YOUR_ORG/maintainerbot`** in the examples below with your GitHub user or organization and repository name.
+
 It is designed to be safe-by-default:
 - labels only by default
 - stricter confidence threshold for duplicate labels
@@ -26,12 +28,14 @@ jobs:
   triage:
     runs-on: ubuntu-latest
     steps:
-      - uses: your-org/maintainerbot@v1
+      - uses: YOUR_ORG/maintainerbot@v1
         with:
           openai_api_key: ${{ secrets.OPENAI_API_KEY }}
           github_token: ${{ github.token }}
           # auto_reply: true   # uncomment if you want short replies on bug/question/duplicate
 ```
+
+Pin to an exact release when you need reproducibility: `uses: YOUR_ORG/maintainerbot@v1.0.0`.
 
 ### Test in this repository (before a release)
 
@@ -43,9 +47,63 @@ This repo includes [`.github/workflows/maintainerbot.yml`](.github/workflows/mai
 
 Optional for a safer first run: set `dry_run: true` on the `uses: ./` step, confirm the summary and logs, then remove it.
 
-### After you publish a version
+## Publishing a version (so others can `uses:` it)
 
-Create a release tag (for example `v1.0.0`) and point consumers at `uses: your-org/maintainerbot@v1` (many projects also maintain a moving `v1` tag). Replace `your-org/maintainerbot` with your GitHub owner and repository name.
+Do this **after** the action works on GitHub (dogfood workflow + secret). Order:
+
+1. **Commit and push** your default branch with everything you want in the release.
+2. **Tag the release** (immutable version):
+
+   ```bash
+   git tag v1.0.0
+   git push origin v1.0.0
+   ```
+
+3. On GitHub: **Releases → Create a new release** → choose tag `v1.0.0`, add release notes, publish.
+4. **Optional but common:** a **moving major tag** `v1` so workflows can stay on `uses: ...@v1` while you ship `v1.0.1`, `v1.1.0`, etc.:
+
+   ```bash
+   git tag -f v1 v1.0.0
+   git push origin v1 -f
+   ```
+
+   `-f` **moves** the `v1` tag to point at the same commit as `v1.0.0` (or a newer v1-line release). Do **not** reuse or force-move **`v1.0.0`** — that name should stay on one commit.
+
+5. **Tell users** to add the workflow snippet with `YOUR_ORG/maintainerbot@v1` (or `@v1.0.0`) and repository secret **`OPENAI_API_KEY`**.
+
+The repository must be **public** if you want the GitHub Marketplace and frictionless discovery.
+
+## GitHub Marketplace
+
+Listing the action on the [GitHub Marketplace](https://github.com/marketplace?type=actions) makes it searchable and gives a standard install flow.
+
+**Typical checklist:**
+
+- Repo is **public**.
+- [`action.yml`](action.yml) is valid and at the **root** of the ref users will pin (for example tag `v1.0.0`).
+- **README** explains what it does, required secrets, and permissions (this file).
+- **License** present (for example [`LICENSE`](LICENSE)).
+- **Release** published from a tag (Marketplace versions are tied to releases).
+- In the release UI, enable **Publish this Action to the GitHub Marketplace** if GitHub offers it. If anything is missing, GitHub will list what to fix.
+
+Official guide: [Publishing actions in GitHub Marketplace](https://docs.github.com/en/actions/creating-actions/publishing-actions-in-github-marketplace).
+
+## Helping people find it (beyond Marketplace)
+
+| Step | What to do |
+| --- | --- |
+| **Repository About** | Short description + optional website or docs link. |
+| **Topics** | Add tags such as `github-actions`, `actions`, `issues`, `triage`, `openai`, `maintainer-tools`, `automation`. |
+| **Release notes** | Clear “what it does” and breaking changes for each version. |
+| **Demo** | Optional: a tiny public repo that only runs MaintainerBot so people can copy the workflow. |
+| **Community** | Post where maintainers hang out with the repo link and one YAML snippet. |
+| **Curated lists** | Some “awesome GitHub Actions” lists accept PRs; follow each list’s contribution rules. |
+
+Marketplace helps **discovery inside GitHub**; topics and posts help **discovery everywhere else**.
+
+## Cost (rough)
+
+Costs depend on issue length and OpenAI pricing. For typical issues, **`gpt-4.1-mini` is usually a small fraction of a cent per issue**. You pay OpenAI directly via your API key.
 
 ## Inputs
 
@@ -116,3 +174,7 @@ Install dependencies and run tests:
 python -m pip install -r requirements.txt
 python -m pytest -q
 ```
+
+## License
+
+See [LICENSE](LICENSE).
