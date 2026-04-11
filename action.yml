@@ -1,5 +1,5 @@
-name: MaintainerBot
-description: Automatically classify and triage new GitHub issues with GPT-4.1-mini.
+name: MaintainerBot AI Issue Triage
+description: Classify and triage new GitHub issues with GPT-4.1-mini (labels, optional replies, no server).
 author: 3cgbdg
 
 inputs:
