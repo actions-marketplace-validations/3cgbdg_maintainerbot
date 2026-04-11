@@ -32,6 +32,20 @@ jobs:
           github_token: ${{ github.token }}
 ```
 
+### Test in this repository (before a release)
+
+This repo includes [`.github/workflows/maintainerbot.yml`](.github/workflows/maintainerbot.yml), which runs the action from the same commit via `uses: ./` (after `actions/checkout`). That lets you verify labels, logs, and the step summary without publishing a version tag.
+
+1. Push the repo to GitHub.
+2. Add an Actions secret **`OPENAI_API_KEY`** (Settings → Secrets and variables → Actions).
+3. Open a test issue and inspect the **MaintainerBot** workflow run.
+
+Optional for a safer first run: set `dry_run: true` on the `uses: ./` step, confirm the summary and logs, then remove it.
+
+### After you publish a version
+
+Create a release tag (for example `v1.0.0`) and point consumers at `uses: your-org/maintainerbot@v1` (many projects also maintain a moving `v1` tag). Replace `your-org/maintainerbot` with your GitHub owner and repository name.
+
 ## Inputs
 
 | Input | Required | Default | Description |

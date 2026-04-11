@@ -1,0 +1,26 @@
+# Run MaintainerBot on new issues in this repository (dogfood / pre-release testing).
+# Requires repository secret: OPENAI_API_KEY
+# After you publish tags (e.g. v1), consumers can use: uses: your-org/maintainerbot@v1
+
+name: MaintainerBot
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Triage issue
+        uses: ./
+        with:
+          openai_api_key: ${{ secrets.OPENAI_API_KEY }}
+          github_token: ${{ github.token }}
