@@ -1,6 +1,6 @@
 # Run MaintainerBot on new issues in this repository (dogfood / pre-release testing).
 # Requires repository secret: OPENAI_API_KEY
-# After you publish tags (e.g. v1), consumers can use: uses: your-org/maintainerbot@v1
+# After you publish tags (e.g. v1), consumers can use: uses: 3cgbdg/maintainerbot@v1
 
 name: MaintainerBot
 

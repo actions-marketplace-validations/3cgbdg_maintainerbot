@@ -2,8 +2,6 @@
 
 MaintainerBot is a Docker-based GitHub Action that classifies newly opened issues with `gpt-4.1-mini`, applies labels automatically, and can optionally post a reply comment.
 
-**Replace `YOUR_ORG/maintainerbot`** in the examples below with your GitHub user or organization and repository name.
-
 It is designed to be safe-by-default:
 - labels only by default
 - stricter confidence threshold for duplicate labels
@@ -28,14 +26,14 @@ jobs:
   triage:
     runs-on: ubuntu-latest
     steps:
-      - uses: YOUR_ORG/maintainerbot@v1
+      - uses: 3cgbdg/maintainerbot@v1
         with:
           openai_api_key: ${{ secrets.OPENAI_API_KEY }}
           github_token: ${{ github.token }}
           # auto_reply: true   # uncomment if you want short replies on bug/question/duplicate
 ```
 
-Pin to an exact release when you need reproducibility: `uses: YOUR_ORG/maintainerbot@v1.0.0`.
+Pin to an exact release when you need reproducibility: `uses: 3cgbdg/maintainerbot@v1.0.0`.
 
 ### Test in this repository (before a release)
 
@@ -69,7 +67,7 @@ Do this **after** the action works on GitHub (dogfood workflow + secret). Order:
 
    `-f` **moves** the `v1` tag to point at the same commit as `v1.0.0` (or a newer v1-line release). Do **not** reuse or force-move **`v1.0.0`** — that name should stay on one commit.
 
-5. **Tell users** to add the workflow snippet with `YOUR_ORG/maintainerbot@v1` (or `@v1.0.0`) and repository secret **`OPENAI_API_KEY`**.
+5. **Tell users** to add the workflow snippet with `3cgbdg/maintainerbot@v1` (or `@v1.0.0`) and repository secret **`OPENAI_API_KEY`**.
 
 The repository must be **public** if you want the GitHub Marketplace and frictionless discovery.
 
