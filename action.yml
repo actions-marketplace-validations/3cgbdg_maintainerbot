@@ -1,0 +1,69 @@
+name: MaintainerBot
+description: Automatically classify and triage new GitHub issues with GPT-4.1-mini.
+author: MaintainerBot
+
+inputs:
+  openai_api_key:
+    description: OpenAI API key used for issue classification.
+    required: true
+  github_token:
+    description: GitHub token with issues write permission.
+    required: true
+  auto_reply:
+    description: Whether to post automatic issue comments.
+    required: false
+    default: "false"
+  dry_run:
+    description: If true, classify issues but skip all GitHub writes.
+    required: false
+    default: "false"
+  debug:
+    description: If true, include verbose logs with issue content.
+    required: false
+    default: "false"
+  confidence_threshold:
+    description: Minimum confidence for non-duplicate labels.
+    required: false
+    default: "0.7"
+  duplicate_threshold:
+    description: Minimum confidence for duplicate labels.
+    required: false
+    default: "0.9"
+  label_bug:
+    description: Label name for bug category.
+    required: false
+    default: "bug"
+  label_question:
+    description: Label name for question category.
+    required: false
+    default: "question"
+  label_duplicate:
+    description: Label name for duplicate category.
+    required: false
+    default: "duplicate"
+  label_spam:
+    description: Label name for spam category.
+    required: false
+    default: "spam"
+  label_needs_triage:
+    description: Label name for uncertain classifications.
+    required: false
+    default: "needs-triage"
+
+outputs:
+  category:
+    description: Final category determined by MaintainerBot.
+  confidence:
+    description: Confidence score for the chosen category.
+  label_applied:
+    description: Label name applied (or would be applied in dry-run).
+  duplicate_of:
+    description: Referenced duplicate issue number when applicable.
+
+runs:
+  using: docker
+  image: Dockerfile
+
+branding:
+  icon: message-circle
+  color: blue
